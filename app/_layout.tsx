@@ -1,5 +1,10 @@
-import { Stack } from "expo-router";
+import SafeAreaProviderRoot from "@/providers/SafeAreaProvider";
+import { Slot } from "expo-router";
 
 export default function RootLayout() {
-  return <Stack />;
+  return (
+    <SafeAreaProviderRoot>
+      <Slot />
+    </SafeAreaProviderRoot>
+  );
 }
