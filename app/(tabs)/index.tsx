@@ -1,9 +1,3 @@
-import EmptyImageState from "@/components/listItem/EmptyImageState";
-import ListItemImage from "@/components/listItem/ListItemImage";
-import { useTheme } from "@/context/ThemeContext";
-import StorageManager from "@/managers/StoreManager";
-import PicsumAPI from "@/services/ApiService";
-import { Image } from "@/types/Images";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -14,13 +8,19 @@ import {
   View,
 } from "react-native";
 
+import EmptyImageState from "@/components/listItem/EmptyImageState";
+import ListItemImage from "@/components/listItem/ListItemImage";
+import { useApp } from "@/context/AppContext";
+import { useTheme } from "@/context/ThemeContext";
+import PicsumAPI from "@/services/ApiService";
+import { Image } from "@/types/Images";
+
 const HomeScreen = () => {
   const { colors, isDark } = useTheme();
+  const { favorites, addFavorite, images, setImages } = useApp();
 
-  const [images, setImages] = useState<Image[]>([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -28,8 +28,6 @@ const HomeScreen = () => {
   }, []);
 
   const initialize = async () => {
-    await StorageManager.loadFavorites();
-    setFavorites(new Set(StorageManager.getFavorites()));
     loadImages(1);
   };
 
@@ -42,7 +40,7 @@ const HomeScreen = () => {
     if (pageNum === 1) {
       setImages(newImages);
     } else {
-      setImages((prev) => [...prev, ...newImages]);
+      setImages([...images, ...newImages]);
     }
 
     setLoading(false);
@@ -64,8 +62,7 @@ const HomeScreen = () => {
   };
 
   const toggleFavorite = useCallback((id: string) => {
-    StorageManager.toggleFavorite(id);
-    setFavorites(new Set(StorageManager.getFavorites()));
+    addFavorite(id);
   }, []);
 
   const renderItem = ({ item }: { item: Image }) => (
@@ -98,7 +95,7 @@ const HomeScreen = () => {
         <FlatList
           data={images}
           renderItem={renderItem}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.url}
           numColumns={3}
           contentContainerStyle={styles.grid}
           onEndReached={handleLoadMore}
