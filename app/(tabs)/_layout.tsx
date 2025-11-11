@@ -1,8 +1,11 @@
+import Header from "@/components/navigation/Header";
+import { useTheme } from "@/context/ThemeContext";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { Tabs } from "expo-router";
+import { useRef } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -46,7 +49,7 @@ const TabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
               ? options.tabBarIcon({
                   focused: isFocused,
                   color: iconColor,
-                  size: 24,
+                  size: ICON_SIZE,
                 })
               : null}
           </TouchableOpacity>
@@ -57,12 +60,18 @@ const TabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
 };
 
 export default function RootLayout() {
+  const tabRef = useRef(null);
+
+  const { colors } = useTheme();
+
   return (
     <SafeAreaView
-      style={{ backgroundColor: "#f0f1fc", flex: 1 }}
+      style={{ backgroundColor: colors.background, flex: 1 }}
       edges={["bottom"]}
     >
+      <Header tabRef={tabRef} />
       <Tabs
+        ref={tabRef}
         screenOptions={{
           headerShown: false,
           animation: "shift",
