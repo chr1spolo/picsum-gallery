@@ -5,7 +5,6 @@ import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { Tabs } from "expo-router";
-import { useRef } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -44,6 +43,7 @@ const TabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
             style={styles.tabButton}
             onPress={onPress}
             activeOpacity={0.7}
+            disabled={isFocused || route.name === 'search'}
           >
             {options.tabBarIcon
               ? options.tabBarIcon({
@@ -60,7 +60,6 @@ const TabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
 };
 
 export default function RootLayout() {
-  const tabRef = useRef(null);
 
   const { colors } = useTheme();
 
@@ -69,9 +68,8 @@ export default function RootLayout() {
       style={{ backgroundColor: colors.background, flex: 1 }}
       edges={["bottom"]}
     >
-      <Header tabRef={tabRef} />
+      <Header />
       <Tabs
-        ref={tabRef}
         screenOptions={{
           headerShown: false,
           animation: "shift",

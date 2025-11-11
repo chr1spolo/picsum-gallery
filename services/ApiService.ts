@@ -9,9 +9,6 @@ const PicsumAPI = {
       const response = await fetch(
         `${this.baseUrl}/v2/list?page=${page}&limit=${limit}`
       );
-      console.log(`API Response Status: ${response.status}`);
-      console.log(`${this.baseUrl}/v2/list?page=${page}&limit=${limit}`);
-      console.log(`API Response Headers: ${JSON.stringify(response.headers)}`);
       const data = await response.json();
       return data;
     } catch (error) {

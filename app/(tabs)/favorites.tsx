@@ -80,7 +80,7 @@ const FavoriteScreen = () => {
         barStyle={isDark ? "light-content" : "dark-content"}
         backgroundColor={colors.borderHeader}
       />
-      <Text style={styles.title}>Choose your favorite image</Text>
+      <Text style={styles.title}>Your favorites</Text>
       {images.length === 0 && !loading ? (
         <EmptyImageStateFav />
       ) : (

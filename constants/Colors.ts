@@ -7,6 +7,7 @@ export default {
     textSecondary: "#6e6e6e",
     card: "#ffffff",
     primary: "#15a4fb",
+    textHeader: "#121212",
   },
   dark: {
     background: "#121212",
@@ -16,5 +17,6 @@ export default {
     textSecondary: "#6e6e6e",
     card: "#ffffff",
     primary: "#15a4fb",
+    textHeader: "#121212",
   },
 };
