@@ -1,6 +1,6 @@
 import { useTheme } from "@/context/ThemeContext";
 import React from "react";
-import { StyleSheet, Text } from "react-native";
+import { Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 interface HeaderProps {
@@ -12,18 +12,16 @@ const Header = ({ tabRef }: HeaderProps) => {
   return (
     <SafeAreaView
       style={{
-        backgroundColor: colors.background,
+        backgroundColor: colors.bgHeader,
         borderBottomWidth: 1,
         borderColor: colors.borderHeader,
         padding: 16,
       }}
       edges={["top"]}
     >
-      <Text>Header</Text>
+      <Text>Imaggie</Text>
     </SafeAreaView>
   );
 };
 
 export default Header;
-
-const styles = StyleSheet.create({});
